@@ -26,6 +26,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { Video, Channel } from '@/types';
 import { VideoCard } from '@/components/Feed/VideoCard';
 import { parseDurationToSeconds } from '@/lib/library';
@@ -46,6 +47,7 @@ export const ChannelView: React.FC = () => {
     searchYouTube,
     updateChannelInState,
   } = useApp();
+  const { t } = useLanguage();
 
   const [activeTab, setActiveTab] = useState<'home' | 'videos' | 'shorts' | 'live' | 'playlists' | 'about'>('home');
   const [videoSort, setVideoSort] = useState<'latest' | 'popular' | 'oldest'>('latest');
@@ -690,6 +692,7 @@ export const ChannelView: React.FC = () => {
         {channel.banner && !channel.banner.includes('photo-1618005182384') ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
+            key={`banner-${channel.id}-${channel.banner}`}
             src={channel.banner}
             alt={`${channel.title} Banner`}
             className="w-full h-full object-cover transition-opacity duration-300"
@@ -709,7 +712,10 @@ export const ChannelView: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 pb-6 border-b border-gray-200 dark:border-[#272727]">
           {/* Big Channel Avatar */}
-          <div className="relative shrink-0 -mt-12 sm:-mt-16 ring-4 ring-white dark:ring-[#0f0f0f] rounded-full overflow-hidden shadow-xl bg-gray-800">
+          <div
+            key={`avatar-wrap-${channel.id}-${channel.avatar || ''}`}
+            className="relative shrink-0 -mt-12 sm:-mt-16 ring-4 ring-white dark:ring-[#0f0f0f] rounded-full overflow-hidden shadow-xl bg-gray-800"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={channel.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(channel.title || 'YT')}&backgroundColor=e11d48,2563eb,d97706`}
@@ -800,7 +806,7 @@ export const ChannelView: React.FC = () => {
                     onClick={() => toggleSubscribe(channel.id, baseChannel.id)}
                     className="px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-[#333] rounded-l-full transition-colors"
                   >
-                    Subscribed
+                    {t('actions.subscribed')}
                   </button>
                   <div className="h-4 w-px bg-gray-300 dark:bg-gray-600" />
                   <button
@@ -861,7 +867,7 @@ export const ChannelView: React.FC = () => {
                   onClick={() => toggleSubscribe(channel.id, baseChannel.id)}
                   className="px-5 py-2 rounded-full text-sm font-semibold bg-black text-white dark:bg-white dark:text-black hover:opacity-90 active:scale-95 transition-all shadow-xs"
                 >
-                  Subscribe
+                  {t('actions.subscribe')}
                 </button>
               )}
 
@@ -900,7 +906,7 @@ export const ChannelView: React.FC = () => {
                 ) : (
                   <>
                     <Share2 className="w-4 h-4" />
-                    <span>Share</span>
+                    <span>{t('actions.share')}</span>
                   </>
                 )}
               </button>
